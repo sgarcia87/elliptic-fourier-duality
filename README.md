@@ -1,6 +1,6 @@
 # Fourier duality of elliptic functions in finite characteristic
 
-**Working research note v0.1.0 · 4 December 2026**
+**Working research note v0.1.1 · 5 December 2026**
 
 This repository studies exact Fourier identities for the truncated power series of the lemniscatic and Dixon elliptic functions over finite fields. It contains two algebraic theorems, their coefficient congruences, and an interpretation of their scaling constants by the Cartier operator.
 
@@ -16,7 +16,11 @@ For p=3M+2 prime, let x=sm and y=cm be the truncated Dixon series, normalized by
 
 For p>3 in the corresponding supersingular classes, the inverses of these scaling constants are coefficients of the Cartier operator on specified rational differentials. The scale depends on the normalization.
 
-The proofs and the Cartier calculation received independent AI-assisted mathematical review. This is not human peer review or formal verification. The results are in characteristic p, not claims modulo p^2 or for arbitrary supersingular curves. Classical antecedents are listed in the note; bibliographic priority remains open.
+The proofs and the Cartier calculation received independent AI-assisted mathematical review. This is not human peer review or formal verification. The original results above are in characteristic p, not claims modulo p^2 or for arbitrary supersingular curves. Classical antecedents are listed in the note; bibliographic priority remains open.
+
+## p-adic theta supplement (l1–l3)
+
+[Formal multiplication, Cartier residues and local theta kernels](docs/PADIC_THETA.md) gives an explicit mod-p² reflection defect, a height-two derivative bound, the first nonintegral theta coefficient, an infinite tower of Cartier residues, a classical-type parity cancellation and the scaled logarithmic derivative. It includes counterexamples to finite polynomial corrections and to corrections supported only on pure odd powers of p. **Internal AI-assisted mathematical review and exact reproduction only; no independent external audit for this supplement.** No new RH proof, automorphic lift or complete coefficient normal form is claimed. Bibliographic priority remains open.
 
 ## Reproduction
 
@@ -24,6 +28,7 @@ Run Python 3.8 or later, without optimization of assertions:
 
     sha256sum -c SHA256SUMS
     python verify.py
+    python verify_padic.py
 
 The finite check uses exact modular arithmetic and the differential-equation recurrences rather than the reflection identities. It tests 87 primes in each family below 1000, giving 39,497 lemniscatic indices and 78,912 Dixon coefficient comparisons. The universal proof is in the note.
 
