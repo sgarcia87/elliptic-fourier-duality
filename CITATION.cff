@@ -4,7 +4,7 @@ title: "Fourier duality of elliptic functions in finite characteristic"
 authors:
   - family-names: "Garcia Mecinas"
     given-names: "Sergi"
-version: "0.1.0"
-date-released: 2026-12-04
+version: "0.1.1"
+date-released: 2026-12-05
 type: software
 repository-code: "https://github.com/sgarcia87/elliptic-fourier-duality"
