@@ -1,6 +1,34 @@
-# elliptic-fourier-duality
-Fourier duality of lemniscatic and Dixon elliptic functions in finite characteristic. Supersingularity, modular congruences, Cartier operators and Frobenius symmetries, with mathematical proofs and reproducible computations.
+# Fourier duality of elliptic functions in finite characteristic
+
+**Working research note v0.1.0 · 4 December 2026**
+
+This repository studies exact Fourier identities for the truncated power series of the lemniscatic and Dixon elliptic functions over finite fields. It contains two algebraic theorems, their coefficient congruences, and an interpretation of their scaling constants by the Cartier operator.
+
+- [Mathematical statements and proofs](docs/DUALITY.md)
+- [Exact finite verification](verify.py)
+- [Citation metadata](CITATION.cff)
+
+## Results
+
+For p=4m+3 prime, let x be the truncated lemniscatic series, normalized by x''=-2x^3, x(0)=0, x'(0)=1. The truncated Fourier transform satisfies F(x)(s)=x(kappa s), where kappa=4^m/binom(2m,m) modulo p.
+
+For p=3M+2 prime, let x=sm and y=cm be the truncated Dixon series, normalized by x'=y^2, y'=-x^2, x(0)=0, y(0)=1. With beta=1/binom(2M,M) modulo p, the identities are F(y)(s)=x(beta s) and F(x)(s)=-y(-beta s).
+
+For p>3 in the corresponding supersingular classes, the inverses of these scaling constants are coefficients of the Cartier operator on specified rational differentials. The scale depends on the normalization.
+
+The proofs and the Cartier calculation received independent AI-assisted mathematical review. This is not human peer review or formal verification. The results are in characteristic p, not claims modulo p^2 or for arbitrary supersingular curves. Classical antecedents are listed in the note; bibliographic priority remains open.
+
+## Reproduction
+
+Run Python 3.8 or later, without optimization of assertions:
+
+    sha256sum -c SHA256SUMS
+    python verify.py
+
+The finite check uses exact modular arithmetic and the differential-equation recurrences rather than the reflection identities. It tests 87 primes in each family below 1000, giving 39,497 lemniscatic indices and 78,912 Dixon coefficient comparisons. The universal proof is in the note.
+
+Research direction: Sergi Garcia Mecinas. Mathematical derivations, computations and review assisted by ChatGPT and Claude.
 
 ## Copyright and reuse
 
-**All rights reserved.** See [LICENSE.md](LICENSE.md) for the rights notice, third-party and legal exceptions, and the absence of a general reuse license. Academic citation is welcome; this is a public research repository, not a grant of open-source rights.
+**All rights reserved.** See [LICENSE.md](LICENSE.md) for the rights notice and applicable exceptions. Academic citation is welcome.
