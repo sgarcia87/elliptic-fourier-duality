@@ -1,6 +1,6 @@
 # Fourier duality of elliptic functions in finite characteristic
 
-**Working research note v0.1.1 · 5 December 2026**
+**Working research note v0.1.2 · 5 December 2026**
 
 This repository studies exact Fourier identities for the truncated power series of the lemniscatic and Dixon elliptic functions over finite fields. It contains two algebraic theorems, their coefficient congruences, and an interpretation of their scaling constants by the Cartier operator.
 
@@ -22,6 +22,17 @@ The proofs and the Cartier calculation received independent AI-assisted mathemat
 
 [Formal multiplication, Cartier residues and local theta kernels](docs/PADIC_THETA.md) gives an explicit mod-p² reflection defect, a height-two derivative bound, the first nonintegral theta coefficient, an infinite tower of Cartier residues, a classical-type parity cancellation and the scaled logarithmic derivative. It includes counterexamples to finite polynomial corrections and to corrections supported only on pure odd powers of p. **Internal AI-assisted mathematical review and exact reproduction only; no independent external audit for this supplement.** No new RH proof, automorphic lift or complete coefficient normal form is claimed. Bibliographic priority remains open.
 
+## p-adic lift obstructions (v0.1.2)
+
+[Obstructions to p-adic lifts](docs/PADIC_LIFTS.md) distinguishes the factorial derivative reflection from the literal truncated Fourier operator modulo higher prime powers.
+
+- Lemniscatic factorial reflection: exactly p=7,11 lift modulo p²; neither lifts modulo p³. The three-index obstruction certificate and the classification received independent AI-assisted review by Claude.
+- Literal lemniscatic Fourier identity: only p=11 lifts modulo p² among p>=7, and none modulo p³.
+- Dixon: neither pair of identities lifts modulo p² at any admissible odd prime, even with separate scales.
+- Symmetric factorial normalization removes the double-reflection incompatibility but leaves a nonzero defect at p=19.
+
+The latter results have internal AI-assisted review and exact reproduction, not the independent audit of the first theorem. The single degree-5 exception problem remains open. No priority claim or human peer review is implied.
+
 ## Reproduction
 
 Run Python 3.8 or later, without optimization of assertions:
@@ -29,6 +40,7 @@ Run Python 3.8 or later, without optimization of assertions:
     sha256sum -c SHA256SUMS
     python verify.py
     python verify_padic.py
+    python verify_lifts.py
 
 The finite check uses exact modular arithmetic and the differential-equation recurrences rather than the reflection identities. It tests 87 primes in each family below 1000, giving 39,497 lemniscatic indices and 78,912 Dixon coefficient comparisons. The universal proof is in the note.
 
