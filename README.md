@@ -1,6 +1,6 @@
 # Fourier duality of elliptic functions in finite characteristic
 
-**Working research note v0.1.3 · 6 December 2026**
+**Working research note v0.1.4 · 6 December 2026**
 
 This repository studies exact Fourier identities for the truncated power series of the lemniscatic and Dixon elliptic functions over finite fields. It contains two algebraic theorems, their coefficient congruences, and an interpretation of their scaling constants by the Cartier operator.
 
@@ -37,6 +37,10 @@ The latter results have internal AI-assisted review and exact reproduction, not 
 
 [Hidden Frobenius blocks and a finite theta normalization](docs/THETA_DWORK.md) proves the first mixed block invisible to the ordinary derivatives of the unscaled residue pJ occurs at degree 4p. The finite Frobenius congruence gives a Dieudonne-Dwork normalization integral through degree p²−1, with exact first unscaled failure at p²+3. Removing the hidden block destroys the required cancellation. The new note is an AI-assisted working result, with exact reproduction and a further rational coefficient check; independent external audit and priority review remain pending. It is not a general CM theta normal form or an RH claim.
 
+## Optimal ramified theta corrections (v0.1.4)
+
+[Optimal polynomial corrections for ramified local theta models](docs/THETA_OPTIMAL.md) gives simultaneous minimum degree and support for the fixed family with even d>=4, p>d and p=-1 mod d. The degree is (p+1)(p+1-d/2), including p²−1 in the lemniscatic case and p²−p−2 in the equianharmonic case. A short differential-product recurrence determines the additional Frobenius mismatch count. The proof uses classical Artin-Hasse factors and establishes integrality at every order, not just at the tested truncations. The particular d=6 function is identified locally with the normalized square root of sigma(t;0,4)/L_6^(-1)(t). Higher d are formal models, not necessarily elliptic functions. See the new verifier for the 19 model/prime cases and the census of 1632 lemniscatic primes. Independent external audit and bibliographic priority are pending; no claim about arbitrary coordinate changes, a general CM kernel or RH.
+
 ## Reproduction
 
 Run Python 3.8 or later, without optimization of assertions:
@@ -46,6 +50,7 @@ Run Python 3.8 or later, without optimization of assertions:
     python verify_padic.py
     python verify_lifts.py
     python verify_theta_dwork.py
+    python verify_optimal.py
 
 The finite check uses exact modular arithmetic and the differential-equation recurrences rather than the reflection identities. It tests 87 primes in each family below 1000, giving 39,497 lemniscatic indices and 78,912 Dixon coefficient comparisons. The universal proof is in the note.
 
