@@ -1,5 +1,7 @@
 # Fourier duality of elliptic functions in finite characteristic
 
+> **Research reorganization — 6 December 2026.** The active home of the ramified theta correction manuscript, coordinate classification, and sharp observability thresholds is now [padic-theta-observability](https://github.com/sgarcia87/padic-theta-observability). The complete v0.1.6 manuscript and checkers were transferred without changing their mathematical content; see [the migration commit](https://github.com/sgarcia87/padic-theta-observability/tree/b01a35a062d8df8b60af1aa52ee6f5c267b7d11f). This repository retains the original Fourier and p-adic reflection-lift results and all previously cited theta materials as a historical snapshot. Further theta updates belong in the dedicated repository. No existing citations or licenses change.
+
 **Working research note v0.1.6 · 6 December 2026**
 
 This repository studies exact Fourier identities for the truncated power series of the lemniscatic and Dixon elliptic functions over finite fields. It contains two algebraic theorems, their coefficient congruences, and an interpretation of their scaling constants by the Cartier operator.

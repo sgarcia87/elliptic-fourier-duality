@@ -1,6 +1,6 @@
 0dfb82926ef9c536d271d6d8d5e8654dd44ea2b7143438f1e72955f7b2861513  ./CITATION.cff
 acdee8f5a1692e3af60ba2ba7bd90a2f7dcad5b486c255d2f6aa09eba9b2a875  ./LICENSE.md
-eb11f27a1b03f20c4ae0419e8284c0218e160212d6f82a27ecca8079ce149153  ./README.md
+a6dfeb5c3cf7c696ea9fd461c1d93406ed34f315c5e38fdd85b34cd365ef4e52  ./README.md
 382fc06250cd3fbde850c2d16b0c0768fab55fbaa2890ca8b76659740c931440  ./checks/theta_supports/series.py
 32ba1d6239716758569d4125bf1b7a9f4786b14280cf8b00f741564c41857f24  ./checks/theta_supports/verify_repair.py
 8a25ad711bb7935784212ea3be5678534b781a94ea88f233ce60f80b471eb0a7  ./checks/theta_supports/verify_supports.py
