@@ -1,6 +1,6 @@
 # Fourier duality of elliptic functions in finite characteristic
 
-**Working research note v0.1.5 · 6 December 2026**
+**Working research note v0.1.6 · 6 December 2026**
 
 This repository studies exact Fourier identities for the truncated power series of the lemniscatic and Dixon elliptic functions over finite fields. It contains two algebraic theorems, their coefficient congruences, and an interpretation of their scaling constants by the Cartier operator.
 
@@ -41,9 +41,11 @@ The latter results have internal AI-assisted review and exact reproduction, not 
 
 [Optimal polynomial corrections for ramified local theta models](docs/THETA_OPTIMAL.md) gives simultaneous minimum degree and support for the fixed family with even d>=4, p>d and p=-1 mod d. The degree is (p+1)(p+1-d/2), including p²−1 in the lemniscatic case and p²−p−2 in the equianharmonic case. A short differential-product recurrence determines the additional Frobenius mismatch count. The proof uses classical Artin-Hasse factors and establishes integrality at every order, not just at the tested truncations. The particular d=6 function is identified locally with the normalized square root of sigma(t;0,4)/L_6^(-1)(t). Higher d are formal models, not necessarily elliptic functions. See the new verifier for the 19 model/prime cases and the census of 1632 lemniscatic primes. Independent external audit and bibliographic priority are pending; no claim about arbitrary coordinate changes, a general CM kernel or RH.
 
-## Consolidated coordinate and observability theory (v0.1.5)
+## Consolidated coordinate and observability theory (v0.1.6)
 
 **[Optimal coordinates and finite observability of ramified local theta corrections](docs/THETA_CONSOLIDATED.md)** is the current unified manuscript for the correction problem. It supersedes the fixed-coordinate discussion in THETA_OPTIMAL.md for this purpose, retaining the earlier note and its verifier for provenance. For every strict integral parameter, the support S of a finite Frobenius defect gives the minimum monomial count |S| and the minimum degree max({n in S: p does not divide n} union {2p if active}). The truncated classical time integral constructs the absolute optimum (p+1,1). The same manuscript proves the sharp precision thresholds for logarithmic and differential observations, with and without symmetry. For p=23,d=6 the original degree 504 becomes 24 in the adapted coordinate; the unrestricted maximum is 551.
+
+The new sections 4.4–4.5 classify all jointly optimal correction supports (one position per active chain, with exactly 2^r supports for r optional high positions) and give two repairs of the exceptional 2p chain. In the p=23 example with six active indices there are eight optimal supports. The p=7 example proves the exact late failure at 686 with valuation -34; the two-term coordinate change removes the exceptional defect instead of relocating it. Two new verifiers check 77 support choices in 28 profiles and 14 repair profiles. Honda's 1972 formal-group paper is explicitly credited as classical background for the time integral.
 
 The all-order Artin–Hasse argument and lifting proof are supplied as working mathematics. [Audit status](docs/THETA_AUDIT.md) distinguishes independent AI-assisted reconstruction of the central device and finite reproduction from the pending full human/formal review. The references include ramified Witt-vector theory and normalized CM theta functions; the priority search remains incomplete. No general curve invariant or RH claim.
 
@@ -59,6 +61,8 @@ Run Python 3.8 or later, without optimization of assertions:
     python verify_optimal.py
     python verify_coordinates.py
     python verify_theta_precision.py
+    python checks/theta_supports/verify_supports.py
+    python checks/theta_supports/verify_repair.py
 
 The finite check uses exact modular arithmetic and the differential-equation recurrences rather than the reflection identities. It tests 87 primes in each family below 1000, giving 39,497 lemniscatic indices and 78,912 Dixon coefficient comparisons. The universal proof is in the note.
 

@@ -1,4 +1,4 @@
-# Audit and reproduction status — theta consolidation v0.1.5
+# Audit and reproduction status — theta consolidation v0.1.6
 
 6 December 2026. The public [consolidated manuscript](THETA_CONSOLIDATED.md) is a working mathematical proof, not a claim of human refereeing or Lean formalization.
 
@@ -34,9 +34,28 @@ Coordinate results: 24 constructed profiles, 23 finite correction trials, 37,499
 
 The independent Claude scripts were also replayed, including all five mutations. The current consolidation checked 44 outer/nested-original manifest entries in the three received ZIPs before following further nested manifests; nested entries repeat materials, so these are integrity checks rather than a count of distinct results. The model weights for the separate IA_m benchmark were not available, and model inference was not rerun.
 
+## v0.1.6 support and repair addendum
+
+Both newly received notes (optimal supports and repair of the late failure) were checked against their four-entry manifests and their verification programs were rerun with the original series.py. Standard output matched the original resultados.json byte for byte in each case. The three published files under checks/theta_supports/ are byte-identical to those original sources; only their paths/names were changed and the identical series helper is stored once.
+
+    python checks/theta_supports/verify_supports.py > supports.json
+    python checks/theta_supports/verify_repair.py > repair.json
+    sha256sum supports.json repair.json
+
+Expected output SHA-256:
+
+    efe6c8993640b89e5f21d60842751863dec2137cfa0bdbb588877e1dfa4c3e5e  supports.json
+    d37bee30e4aec7bcbdcb7ed154f39a51a81ad49fbed4177406239d6c779c0bf3  repair.json
+
+The support program constructs 28 profiles in seven (p,d) pairs and checks 77 support choices by modular reconstruction and cancellation. The repair program checks 14 profiles, gives the exact coefficient G_14=136/21 for the p=7 witness, and evaluates the rational ghosts at 14 and 98. The final valuation at 686 follows from the tail bounds in the manuscript. These are finite calculations and checks of valuation inequalities, not a complete independent formalization of the proof. Dot supplied a separate all-order argument for the unrestricted classification and all supports, including exclusion of a correction at 1 for the p^2 chain; the consolidated section 4.4 includes the proof and section 4.5 the two distinct repairs. The new sections have been reviewed internally by ChatGPT but not yet externally refereed.
+
+During publication an initial copy of series.py omitted the final blank line. The Git blob SHA comparison rejected that copy, and the corrected blob matched the original before the branch was changed. The new manifest includes the original SHA-256 values of the three scripts.
+
+Honda's 1972 paper on formal groups from generalized hypergeometric functions is added as an explicit classical antecedent. The paper's bibliographic information and definitions were checked from the searchable repository text (the PDF image retrieval was unavailable). The time integral itself is classical; priority of the specific optimization problem is not established by this check.
+
 ## Before journal submission
 
-1. Obtain independent expert review or a compiled formal proof of every valuation inequality and the necessity/sufficiency over K, including 2p, p^2 and N.
+1. Obtain independent expert review or a compiled formal proof of every valuation inequality and the necessity/sufficiency over K, including 2p, p^2 and N, the exclusion of degree 1 for a joint optimum, and the preservation-of-defect argument in the repair construction.
 2. Independently arbitrate the strict-coordinate lifting arguments for the precision thresholds and their symmetry restrictions.
 3. Compare the precise optimal-support problem with the ramified Witt-vector and normalized CM theta literature, not just the general Artin–Hasse integrality theorem. Review the classical sigma and height-two formal group normalizations.
 4. Freeze a release after any corrections. No bibliographic priority, general curve invariant, general CM normalization or RH claim is presently made.

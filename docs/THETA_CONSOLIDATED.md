@@ -1,12 +1,12 @@
 # Optimal coordinates and finite observability of ramified local theta corrections
 
-**Consolidated working manuscript v0.1.5 — 6 December 2026.**
+**Consolidated working manuscript v0.1.6 — 6 December 2026.**
 
 Research direction: Sergi Garcia Mecinas. Mathematical derivations, computations and review assisted by ChatGPT, Dot and Claude. This manuscript consolidates the correction theory of [v0.1.4](THETA_OPTIMAL.md) and the subsequent coordinate and precision studies. Complete working proofs are supplied. Independent AI-assisted audits reproduced the computations, reconstructed the base defect from the ODE and checked the Artin–Hasse factorization device. The infinite-tail inequalities and complete global minimality argument have **not** received line-by-line independent human or formal verification. Bibliographic priority remains open. See [audit and reproduction status](THETA_AUDIT.md) and [rights notice](../LICENSE.md).
 
 ## Abstract
 
-We study a specific ramified formal exponential associated with the inverse of an elliptic-type integral. For an even integer d>=4 and a prime p>d congruent to -1 modulo d, the problem is to remove a polynomial from its logarithm so that the exponential has integral coefficients. We classify the simultaneous minimum degree and support of this polynomial for every integral strict change of coordinate, including changes that break the original symmetry. A finite Frobenius defect gives both minima, with a special obstruction at degree 2p. The optimal parameter is obtained by truncating the classical time integral below degree p^2 and taking its inverse. We give sharp precision thresholds for recovering the minima from the normalized logarithm or its ordinary differential. The proofs use classical Artin–Hasse factors and explicit coefficient valuations. The statements concern this fixed family, function, ramification and class of parameters, not an intrinsic invariant of an arbitrary elliptic curve.
+We study a specific ramified formal exponential associated with the inverse of an elliptic-type integral. For an even integer d>=4 and a prime p>d congruent to -1 modulo d, the problem is to remove a polynomial from its logarithm so that the exponential has integral coefficients. We classify the simultaneous minimum degree and support of this polynomial for every integral strict change of coordinate, including changes that break the original symmetry. A finite Frobenius defect gives both minima, with a special obstruction at degree 2p. The optimal parameter is obtained by truncating the classical time integral below degree p^2 and taking its inverse. We also classify every support attaining both minima, give an explicit repair of the exceptional 2p chain, and give sharp precision thresholds for recovering the minima from the normalized logarithm or its ordinary differential. The proofs use classical Artin–Hasse factors and explicit coefficient valuations. The statements concern this fixed family, function, ramification and class of parameters, not an intrinsic invariant of an arbitrary elliptic curve.
 
 ## 1. Definitions and main results
 
@@ -62,7 +62,11 @@ The least possible degree and support across coordinates are e and 1, attained t
 
 The thresholds concern identifiability over the whole stated family, not the precision needed in every individual example. They distinguish the logarithm from its differential, including the special index p^2. A coefficient of valuation K0-1 is visible modulo pi^K0 but not modulo pi^(K0-1).
 
-The proofs of A, B and C follow in sections 2–6. They are all-order arguments, rather than extrapolations from the finite verifiers.
+**Theorem D (all jointly optimal supports).** For each active index q, choose q if q is a p-unit or q=2p; otherwise choose q/p or q, with the high choice allowed only when q<=L_min. The number of supports is 2^r, where r counts these optional high choices. This counts positions, not coefficients. See section 4.4.
+
+**Theorem E (exceptional-chain repair).** The 2p obstruction can be removed by a strict change of parameter while preserving all other defect coefficients. For a profile H a^e+r a^(2p), the residual change is b+t b^p-t b^(p^2-p+1), t=-r/H. The partial one-term change instead creates a defect at p^2+1. See section 4.5.
+
+The proofs of A–E follow in sections 2–6. They are all-order arguments, rather than extrapolations from the finite verifiers.
 
 ## 2. Differential-product formula and bounds
 
@@ -161,6 +165,61 @@ Now divide the corrected exponential by the integral factors E_p(pi^k T_k z^k), 
 Finally, every coefficient of this remaining logarithm has valuation at least e. Legendre's inequality gives D v_p(h!)<=e h. Its formal exponential therefore has integral coefficients, because each term with h factors has valuation at least e h-D v_p(h!)>=0. Multiplying back the Artin–Hasse factors proves integrality at every order. This establishes simultaneous attainability and completes Theorem A.
 
 A concrete late obstruction is worth noting: at p=7, the chain 2,14,98,686 can conceal the failure of a correction at degree 2 until 686. The case p-unit n=N has a possible obstruction at p^2 n. These are failures of the Artin–Hasse criterion and the corresponding first nonintegral coefficient when the earlier chain factors remain integral; a finite successful initial expansion is not a proof of (1).
+
+### 4.4 Classification of every jointly optimal support (Theorem D)
+
+Let L=L_min and M=M_min as in Theorem A. Every polynomial attaining both minima has a support obtained by choosing exactly one degree from each of the following sets indexed by q in S:
+
+    {q}             if p does not divide q or q=2p;
+    {q/p,q}         if p divides q, q!=2p and q<=L;
+    {q/p}           if p divides q, q!=2p and q>L.
+
+Hence the number of distinct jointly optimal supports is 2^r, where
+
+    r=#{q in S : p divides q, q!=2p, q<=L}.
+
+This counts positions, not the possible coefficients at those positions. In particular q=p^2 offers p or p^2 (subject to the degree bound), not degree 1.
+
+Proof. Section 4.1 requires a change in each of the |S| distinct Artin–Hasse chains, and M=|S| allows exactly one monomial per active chain and no changes elsewhere. Since L<=N, the only position available in the chain of an active p-unit q is q: pq>=p(p+1)=N+1. For 2p, section 4.2 excludes degree 2; 2p^2>N. For q=pk with 3<=k<p the only possible positions of degree <=N are k and pk. The chain of q=p^2 has three candidate positions 1,p,p^2; it remains to exclude 1.
+
+Suppose the only correction in that chain is at 1, and write A=w_1=-P_1. Integrality requires v_pi(A)>=0. As v_pi(g_p)>=p, integrality of w_p=g_p-A^p/p requires v_pi(A)>=p (a smaller valuation would give a negative contribution of strictly smaller valuation than g_p). If v_pi(A)=p, then v_pi(w_p)=1. In degree p^2, g_(p^2) has valuation at least 1, A^(p^2)/p^2 has valuation p^3-2D>=e, and w_p^p/p has valuation p-D<0. Thus w_(p^2) is not integral.
+
+If v_pi(A)>=p+1, including A=0, then w_p-g_p has valuation at least e. Both w_p and g_p have valuation at least p. The binomial expansion shows v_pi((w_p^p-g_p^p)/p)>=e: for powers of the difference from 1 through p-1 the binomial coefficient is divisible by p and the valuation is at least (p-1)p+e; for power p it is at least pe-D=e. Also A^(p^2)/p^2 has valuation greater than 1. The active defect at p^2 therefore forces w_(p^2) to retain valuation 1. In degree p^3 its contribution w_(p^2)^p/p has valuation p-D<0, whereas the contribution of w_p has valuation at least p^3-2D>=e, the contribution of A has valuation at least (p+1)p^3-3D>=e, and the original coefficient satisfies the tail bound (3). No cancellation is possible. Thus degree 1 cannot be used. This argument covers coefficients throughout K.
+
+For sufficiency, use the construction of section 4.3 for all mandatory positions and low choices k. When the high position pk is selected for k>=3 (including k=p), keep G_k unchanged and replace G_(pk) by G_k^p/p. The active defect ensures that each selected replacement is a genuine change. Factoring out E_p(pi^k T_k z^k), with T_k the resulting low coefficient, gives the same residual valuation bound e and hence all-order integrality by Legendre. All choices of the high or low positions are independent. Retain the high choices only when pk<=L; the fixed mandatory positions already achieve degree L. This proves both necessity and sufficiency of the support rule. QED.
+
+Example: p=23,d=6 and S={24,46,69,92,529,551}. Then L=551,M=6. Degrees 24,46,551 are fixed and each of the pairs (3,69), (4,92), (23,529) contributes one degree. The eight distinct supports all attain both minima. Neither replacing 46 by 2 nor replacing 529 by 1 can do so. The actual coefficients of a correcting polynomial are a separate problem.
+
+### 4.5 Repairing the exceptional obstruction at 2p (Theorem E)
+
+There are two distinct repairs, one keeping the parameter fixed and one changing it. The fixed-parameter repair subtracts g_(2p) z^(2p) (as well as the corrections of other active chains), rather than moving the correction to degree 2. Section 4.3 establishes its all-order sufficiency.
+
+An exact witness from the lemniscatic model p=7,d=4 uses an integral strict change with S={8,14}, [a^14]Delta=1 and G_14=136/21. Adding pi^2 z^2 to the logarithm in place of correcting degree 14, with the correction at degree 8 retained, gives
+
+    v_pi(w_2)=2,
+    w_14=pi^14(G_14-1/7),  v_pi(w_14)=14,
+    w_98=pi^98 G_98-w_2^49/7^2-w_14^7/7,
+    v_pi(w_98)=2.
+
+These coefficients were computed from the actual composed formal series with exact rational arithmetic. In degree 686, the term w_98^7/7 has valuation -34, while all other terms have strictly greater valuation by (3) and the displayed valuations. Consequently v_pi(w_686)=-34. This is a genuine all-order obstruction, not rounding error or a prediction from truncation. For this profile the other chains can be made integral as in section 4.3; no earlier chain failure is needed. The alternative of correcting degree 14 works at every order.
+
+For a coordinate repair write r=[a^(2p)]Delta_G and H=[a^e]Delta_G. Assume r!=0. Work first over F_p to the established cutoff N. Prescribe
+
+    Delta_* = Delta_G - r a^(2p).
+
+By section 5.2 there are unique strict residual jets eta and eta_* through degree D with Delta_G=H eta^e and Delta_*=H eta_*^e. Set beta=eta^(-1) o eta_*. Any integral strict lift of this jet is an allowed change of parameter. The defect of G o beta is exactly Delta_*, by (3) and the transformation law. All other defect coefficients are preserved, so Theorem A lowers the minimum support size by exactly one, with degree recomputed by the same rule. The new parameter agrees with the identity through degree p-1, and its coefficient at degree p is
+
+    t = -r/(eH) = -r/H mod p.
+
+This follows by comparing the first changed coefficient in Delta_G o beta, at e+p-1=2p. In particular no change beginning strictly after degree p can remove this defect. The statement concerns the unique residual jet preserving all other defect coefficients, not a unique full integral lift or a general minimum count of coordinate monomials.
+
+When Delta_G=H a^e+r a^(2p), the required residual jet has the simple form
+
+    beta(b)=b+t b^p-t b^(p^2-p+1),   t=-r/H in F_p.
+
+Indeed beta^p=b^p+t b^(p^2) modulo b^(N+1). Multiplication by beta gives beta^e=b^e+t b^(2p) modulo b^(N+1), since the two degree-(p^2+1) terms cancel and further cross terms have degree at least N+1. Also beta^(2p)=b^(2p) at that precision. Therefore Delta_G o beta=H b^e. Omitting the last term of beta instead introduces the new coefficient Ht=-r at p^2+1, so eliminating the local obstruction alone does not suffice.
+
+For p=7,d=4,H=4,r=1, beta=b+5b^7+2b^43 modulo 7. The partial change creates a defect at 50; the complete change gives (L,M)=(8,1) instead of (14,2). For p=23,d=6,H=19,r=1, beta=b+6b^23+17b^507 modulo 23; the partial change creates a defect at 530 and the full change gives (24,1) instead of (46,2). All-order integrality after the final polynomial correction is a consequence of Theorem A, not of the finite identity alone. QED.
 
 ## 5. Proof of Theorem B: explicit optimal coordinate and counts
 
@@ -321,11 +380,16 @@ Run the standard-library Python scripts with assertions enabled:
     python verify_optimal.py
     python verify_coordinates.py
     python verify_theta_precision.py
+    python checks/theta_supports/verify_supports.py
+    python checks/theta_supports/verify_repair.py
 
-The last two scripts are the exact source files of the unrestricted-coordinate and sharp-precision packages, respectively, whose outputs were independently replayed before this version. Their SHA-256 digests and expected summaries are recorded in [THETA_AUDIT.md](THETA_AUDIT.md). The source contains finite exact modular checks, not an automated proof of the universal inequalities. The verifier of the coordinate theorem explicitly records the mutations that were rejected within its finite bounds; ten additional omissions were not detected before its cutoff. They are not reported as successful rejection tests. The mathematical argument supplies the all-order claim.
+The coordinate and precision scripts are the exact source files of the unrestricted-coordinate and sharp-precision packages, respectively, whose outputs were independently replayed before this version. Their SHA-256 digests and expected summaries are recorded in [THETA_AUDIT.md](THETA_AUDIT.md). The source contains finite exact modular checks, not an automated proof of the universal inequalities. The verifier of the coordinate theorem explicitly records the mutations that were rejected within its finite bounds; ten additional omissions were not detected before its cutoff. They are not reported as successful rejection tests. The mathematical argument supplies the all-order claim.
+
+The additional support and repair verifiers are byte-identical to Dot's two source programs, sharing the same series.py. They reproduce 77 supports in 28 profiles and 14 repair profiles, including the exact rational example with v_pi(w_686)=-34. Their expected output hashes and the distinction between local checks and an all-order proof are in THETA_AUDIT.md.
 
 Relevant classical antecedents:
 
+- T. Honda, *Formal groups obtained from generalized hypergeometric functions*, Osaka J. Math. 9(3) (1972), 447–462, https://doi.org/10.18910/3888. In Honda's notation the time integral L_d belongs to the family with hypergeometric denominator N=d and S={1/2}, since h_j=(1/2)_j/j!. His theory of the invariant differential, parameter, integrality of the formal group law and height is classical background. We do not claim discovery of L_d or the use of its inverse as a formal parameter. The specific objective here is polynomial correction of the separately defined ramified exponential (1), including optimal support, a prime-dependent truncation, and observation precision. A systematic comparison with Honda's congruences and parameter theory remains necessary.
 - N. M. Katz, *Witt vectors and a question of Keating and Rudnick*, https://web.math.princeton.edu/~nmk/wittchar31.pdf (Artin–Hasse factorization / Witt vectors).
 - M. Hazewinkel, *Twisted Lubin–Tate formal group laws, ramified Witt vectors and (ramified) Artin–Hasse exponentials*, Trans. AMS 259 (1980), 47–63, https://doi.org/10.1090/S0002-9947-1980-0561822-1. Ramified analogues are substantial prior art; our chain proof uses the classical exponential.
 - B. Mazur and J. Tate, *The p-adic sigma function*, Duke Math. J. 62 (1991), 663–688, https://doi.org/10.1215/S0012-7094-91-06229-0 (ordinary reduction; do not identify their normalization with the present one).
@@ -333,4 +397,4 @@ Relevant classical antecedents:
 - NIST DLMF, sections 23.2–23.5, https://dlmf.nist.gov/23.5 (classical Weierstrass functions).
 - S. Anni, A. Ghitza and M. Medvedovsky, *Elementary Symmetric Functions and Deep Power-Sum Congruences*, INTEGERS 24 (2024), A46, Prop. 27 and Cor. 29, https://math.colgate.edu/~integers/y46/y46.pdf (classical Artin–Hasse integrality).
 
-These references establish context and identify necessary comparisons. This is a preliminary bibliographic check, not an exhaustive priority survey or a claim that the specific classification is absent from the literature. The candidate contribution is the exact finite support criterion, its exceptional chain, the explicit jointly optimal truncated-time parameter, and the precision thresholds for this specified problem. Full human refereeing or formal verification and a focused priority comparison remain necessary before presenting the work as a refereed result.
+These references establish context and identify necessary comparisons. This is a preliminary bibliographic check, not an exhaustive priority survey or a claim that the specific classification is absent from the literature. The candidate contribution is the exact finite support criterion, its exceptional chains, enumeration of all jointly optimal supports, an explicit repair preserving other defect coefficients, the optimization achieved by the prime-dependent truncated-time parameter, and the precision thresholds for this specified problem. Full human refereeing or formal verification and a focused priority comparison remain necessary before presenting the work as a refereed result.
