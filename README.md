@@ -1,6 +1,6 @@
 # Fourier duality of elliptic functions in finite characteristic
 
-**Working research note v0.1.2 · 5 December 2026**
+**Working research note v0.1.3 · 6 December 2026**
 
 This repository studies exact Fourier identities for the truncated power series of the lemniscatic and Dixon elliptic functions over finite fields. It contains two algebraic theorems, their coefficient congruences, and an interpretation of their scaling constants by the Cartier operator.
 
@@ -33,6 +33,10 @@ The proofs and the Cartier calculation received independent AI-assisted mathemat
 
 The latter results have internal AI-assisted review and exact reproduction, not the independent audit of the first theorem. The single degree-5 exception problem remains open. No priority claim or human peer review is implied.
 
+## Hidden Frobenius block and finite theta normalization (v0.1.3)
+
+[Hidden Frobenius blocks and a finite theta normalization](docs/THETA_DWORK.md) proves the first mixed block invisible to the ordinary derivatives of the unscaled residue pJ occurs at degree 4p. The finite Frobenius congruence gives a Dieudonne-Dwork normalization integral through degree p²−1, with exact first unscaled failure at p²+3. Removing the hidden block destroys the required cancellation. The new note is an AI-assisted working result, with exact reproduction and a further rational coefficient check; independent external audit and priority review remain pending. It is not a general CM theta normal form or an RH claim.
+
 ## Reproduction
 
 Run Python 3.8 or later, without optimization of assertions:
@@ -41,6 +45,7 @@ Run Python 3.8 or later, without optimization of assertions:
     python verify.py
     python verify_padic.py
     python verify_lifts.py
+    python verify_theta_dwork.py
 
 The finite check uses exact modular arithmetic and the differential-equation recurrences rather than the reflection identities. It tests 87 primes in each family below 1000, giving 39,497 lemniscatic indices and 78,912 Dixon coefficient comparisons. The universal proof is in the note.
 
